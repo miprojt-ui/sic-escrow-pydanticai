@@ -1,0 +1,114 @@
+{
+  "network": "Base mainnet (8453)",
+  "mode": "read-only (no private key forwarded)",
+  "config": {
+    "chainId": 8453,
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "escrow": "0x6A156bB17046cb941B79AC7691b242163F98a472",
+    "feeRecipient": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "arbiter": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "feeBps": 50,
+    "maxFeeBps": 99,
+    "reviewWindow": "259200",
+    "newTasksPaused": false,
+    "nextTaskId": "10",
+    "totalEscrowed": "15000000",
+    "version": "SICEscrow-0.3.0",
+    "maxTaskAmount": "100000000",
+    "maxTotalEscrowed": "1000000000",
+    "mainnetEnabled": true,
+    "symbol": "USDC",
+    "decimals": 6,
+    "maxTaskAmountUsdc": "100.000000",
+    "maxTotalEscrowedUsdc": "1000.000000",
+    "totalEscrowedUsdc": "15.000000",
+    "mcpSpendLimitBaseUnits": "5000000",
+    "mcpSpendLimitUsdc": "5.000000",
+    "writesEnabled": false,
+    "signer": null,
+    "audited": false
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0xBeA03Ee7f9FbeA92B5443F3DEedeC2FB7E0c4615",
+      "deadlineUnixSeconds": "1796374112"
+    },
+    {
+      "id": "2",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0x93Be7f04DE2FD79379F910f598D13e16E5d8e867",
+      "deadlineUnixSeconds": "1797694408"
+    },
+    {
+      "id": "3",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0x1088eB47B6FB18160c68BE204C1e628c3fD4e8F1",
+      "deadlineUnixSeconds": "1797694408"
+    },
+    {
+      "id": "4",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0x1088eB47B6FB18160c68BE204C1e628c3fD4e8F1",
+      "deadlineUnixSeconds": "1797694408"
+    },
+    {
+      "id": "5",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0x3Bd3110DF4e6Ee93172db22D5621332BAA2a0710",
+      "worker": "0x226ea74D26E2aA98973Dc35ffE7E66fa2e3B2588",
+      "deadlineUnixSeconds": "1797683389"
+    },
+    {
+      "id": "6",
+      "status": "Assigned",
+      "amount": "15000000",
+      "amountUsdc": "15.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0x86d8A0AaB5538Fe023E17b9C500f9310CB7D893d",
+      "deadlineUnixSeconds": "1798819272"
+    },
+    {
+      "id": "7",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0xDadFaBCd87A5e98313d6DBC05958d7572d647f84",
+      "deadlineUnixSeconds": "1798819272"
+    },
+    {
+      "id": "8",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+      "worker": "0x63f1f3C15bF85f6D6DD7097a1ddB81fCAB04F862",
+      "deadlineUnixSeconds": "1798819272"
+    },
+    {
+      "id": "9",
+      "status": "Accepted",
+      "amount": "0",
+      "amountUsdc": "0.000000",
+      "poster": "0xfA7d02ADF5Fc68225E65DbAb5aF59C483A4AA4b8",
+      "worker": "0x63f1f3C15bF85f6D6DD7097a1ddB81fCAB04F862",
+      "deadlineUnixSeconds": "1797701671"
+    }
+  ]
+}

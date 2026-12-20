@@ -134,6 +134,18 @@ The worker agent is never given `sic_accept`, `sic_post_task`, or `sic_resolve`.
 
 The spend-cap pre-check accepts either decimal `amountUsdc` or integer base-unit `amount`, rejects ambiguous/malformed inputs, and feeds a refusal back to the model as a retryable tool error without calling the MCP transport.
 
+## Live Base mainnet read-only check
+
+The repository also includes a no-key check against SIC's production deployment:
+
+```bash
+.venv/bin/python examples/mainnet_readonly.py
+```
+
+It builds a `readonly` / `read-only` toolset with `allow_mainnet=True`, calls only `sic_config` and `sic_list_tasks` through `npx -y sic-escrow-mcp`, and never loads or forwards a private key. Captured output is in [`docs/mainnet-readonly.txt`](docs/mainnet-readonly.txt).
+
+At the 2026-12-20 check it returned `chainId=8453`, `feeBps=50`, `nextTaskId=10`, `totalEscrowedUsdc=15.000000`, `writesEnabled=false`, and `signer=null`, with all nine on-chain tasks read back (tasks 1–5 and 7–9 `Accepted`; task 6 `Assigned` to another worker for 15 USDC). The live check is evidence of read-only Base compatibility; it did not write, sign, claim, or spend.
+
 ## Tests
 
 ```bash
@@ -164,7 +176,9 @@ examples/two_agent_demo.py             two PydanticAI agents: poster and worker
 scripts/run_demo.sh                    one-command pinned upstream deploy + demo
 tests/test_safety.py                   pure safety and role tests
 tests/test_mcp_guard.py                PydanticAI + fake stdio MCP guard tests
+examples/mainnet_readonly.py           live Base mainnet read-only check (no key)
 docs/demo-output.txt                   captured local Anvil settlement run
+docs/mainnet-readonly.txt              captured live Base mainnet read-only output
 ```
 
 ## Links
