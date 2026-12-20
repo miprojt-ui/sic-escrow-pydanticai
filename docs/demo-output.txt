@@ -1,0 +1,44 @@
+SIC x PydanticAI local two-agent demo
+Chain           31337 (Anvil)
+RPC             http://127.0.0.1:18545
+Escrow          0x71c95911e9a5d330f4d621842ec243ee1343292e
+USDC            0x8464135c8f25da09e49bc8782676a84730c318bc
+Poster agent    0x90F79bf6EB2c4f870365E785982E1f101E93b906 (Anvil #3)
+Worker agent    0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (Anvil #4)
+Treasury        0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (Anvil #1)
+Task            5 USDC, fee 50 bps, local Anvil only
+
+Balances before
+  Poster    10000.000000 USDC
+  Worker    0.000000 USDC
+  Treasury  0.000000 USDC
+  Escrow    0.000000 USDC
+
+1. Poster quotes and posts the task through PydanticAI + sic-escrow-mcp
+  sic_post_task: tx=0xd7f91fc30a2073f0030e78ba653e19853ea091f47443745590db7224260ce77e status=-
+  Quote: fee=0.025000 USDC, workerNet=4.975000 USDC
+  Posted taskId=1
+  Escrow now holds 5.000000 USDC
+
+2. Worker reads, claims, and submits through its own PydanticAI toolset and key
+  sic_claim: tx=0x5d046d3e7f6ca7d9acdee259e05430fb5042442c3e99365b36dd3e6084c6c98d status=Assigned
+  sic_submit: tx=0xc1e40f1debb6ae60219442f542c15266ca3383ca9e693c307154bbfb2f40206d status=Submitted
+
+3. Poster reads the submission and accepts through the poster toolset
+  sic_accept: tx=0xa9efd296d12b2474303c392e074c4d6e9472130bd430acfca8bb8252b509d8ff status=Accepted
+
+4. Read final state back on-chain
+  Task 1 status=Accepted
+
+Balances after acceptance
+  Poster   10000.000000 -> 9995.000000 USDC (delta -5.000000)
+  Worker   0.000000 -> 4.975000 USDC (delta +4.975000)
+  Treasury 0.000000 -> 0.025000 USDC (delta +0.025000)
+  Escrow   0.000000 -> 0.000000 USDC
+  [PASS] poster delta == -5 USDC
+  [PASS] worker delta == +4.975 USDC
+  [PASS] treasury delta == +0.025 USDC
+  [PASS] escrow drained to zero
+  [PASS] conservation
+
+DEMO PASSED: two PydanticAI agents settled a 5 USDC SIC task through sic-escrow-mcp.
