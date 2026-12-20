@@ -53,7 +53,13 @@ DEMO PASSED: two PydanticAI agents settled a 5 USDC SIC task through sic-escrow-
 
 ## Install as a dependency
 
+Prebuilt wheel and source distribution are attached to the [`v0.1.0` release](https://github.com/miprojt-ui/sic-escrow-pydanticai/releases/tag/v0.1.0). The project is not published to PyPI; install the wheel directly or from source:
+
 ```bash
+# install the released wheel
+pip install https://github.com/miprojt-ui/sic-escrow-pydanticai/releases/download/v0.1.0/sic_escrow_pydanticai-0.1.0-py3-none-any.whl
+
+# or install editable from a clone
 python -m venv .venv
 . .venv/bin/activate
 pip install -e .
