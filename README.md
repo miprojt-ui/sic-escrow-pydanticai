@@ -100,7 +100,7 @@ poster_tools = build_sic_toolset(
 )
 ```
 
-Base mainnet values are listed in the upstream [SIC README](https://github.com/siccfo/sic-escrow#deployments). Read the upstream risks first. Base mainnet is refused unless `allow_mainnet=True`, which sets `SIC_MAINNET=true` for the MCP child process. Anvil and Base Sepolia remain the defaults.
+Base mainnet values are listed in the upstream [SIC README](https://github.com/siccfo/sic-escrow#deployments). Read the upstream risks first. Base mainnet is refused unless `allow_mainnet=True` or the process environment has `SIC_MAINNET=true`; either path sets `SIC_MAINNET=true` for the MCP child process, while an explicit `allow_mainnet=False` overrides the environment. Anvil and Base Sepolia remain the defaults.
 
 ## Role model
 
@@ -121,7 +121,7 @@ The worker agent is never given `sic_accept`, `sic_post_task`, or `sic_resolve`.
 | Default mode | `writes="read-only"`: only five read tools are exposed; no key is forwarded |
 | Dry-run previews | `writes="dry-run"`: write tools are visible, but `SIC_MCP_ALLOW_WRITES=false` makes the server return `dryRun: true` without sending a transaction |
 | Explicit writes | `writes="write"`: requires a valid private key from the environment and sets `SIC_MCP_ALLOW_WRITES=true` only for that child process |
-| Mainnet gate | Base mainnet is refused unless `allow_mainnet=True`; chain-id enforcement is also performed by `sic-escrow-mcp` |
+| Mainnet gate | Base mainnet is refused unless `allow_mainnet=True` or the process has `SIC_MAINNET=true`; enabled mainnet passes `SIC_MAINNET=true` to the MCP child. Explicit `allow_mainnet=False` overrides the environment flag. Chain-id enforcement is also performed by `sic-escrow-mcp` |
 | Spend cap | `max_task_usdc` defaults to `5` and is enforced both client-side (before the MCP transport) and by the server via `SIC_MCP_MAX_TASK_USDC` |
 | Key handling | The key is never put in command arguments, logs, repr, tool outputs, docs, or source; `SicSettings` excludes it from `repr`; tool output is scrubbed as a second layer |
 | Evidence | Every write returns the transaction hash; the demo independently reads on-chain USDC balances and task status |
@@ -135,6 +135,8 @@ PYTHONPATH=src pytest -q
 # or, after pip install -e ".[dev]":
 pytest -q
 ```
+
+Current suite: **41 tests**.
 
 The offline suite covers:
 

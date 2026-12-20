@@ -202,6 +202,17 @@ class SicSettings:
         return env
 
 
+def mainnet_enabled(explicit: bool | None = None) -> bool:
+    """Resolve the Base-mainnet gate.
+
+    Explicit ``allow_mainnet`` wins. When omitted (``None``), the conventional
+    ``SIC_MAINNET=true`` environment flag is honored. Everything else fails closed.
+    """
+    if explicit is not None:
+        return bool(explicit)
+    return os.environ.get("SIC_MAINNET", "").strip().lower() == "true"
+
+
 def allowed_tools(role: Role, writes: WriteMode = "read-only") -> frozenset[str]:
     """Return the exact tool names exposed to a PydanticAI agent for this role."""
     if role not in ROLE_WRITE_TOOLS:
@@ -221,7 +232,7 @@ def build_sic_toolset(
     usdc_address: str,
     writes: WriteMode = "read-only",
     max_task_usdc: str = "5",
-    allow_mainnet: bool = False,
+    allow_mainnet: bool | None = None,
     private_key: str | None = None,
     mcp_command: tuple[str, ...] = ("npx", "-y", "sic-escrow-mcp"),
 ) -> FilteredToolset[Any]:
@@ -234,8 +245,10 @@ def build_sic_toolset(
     - ``writes='write'`` requires ``SIC_PRIVATE_KEY`` (passed explicitly or from
       the process environment). The key is excluded from repr and only enters the
       child process environment.
-    - Base mainnet is refused unless ``allow_mainnet=True`` sets SIC_MAINNET=true;
-      the published MCP server additionally enforces the chain-id check.
+    - Base mainnet is refused unless ``allow_mainnet=True`` or the process has
+      ``SIC_MAINNET=true``; enabled mainnet sets SIC_MAINNET=true for the MCP child.
+      Passing ``allow_mainnet=False`` explicitly overrides the environment flag.
+      The published MCP server additionally enforces the chain-id check.
     - Every ``sic_post_task`` call is checked client-side against the cap before
       reaching the transport.
     """
@@ -254,7 +267,7 @@ def build_sic_toolset(
         usdc_address=usdc_address,
         writes=writes,
         max_task_usdc=str(max_task_usdc),
-        allow_mainnet=allow_mainnet,
+        allow_mainnet=mainnet_enabled(allow_mainnet),
         private_key=key if writes == "write" else None,
     )
     permitted = allowed_tools(role, writes)

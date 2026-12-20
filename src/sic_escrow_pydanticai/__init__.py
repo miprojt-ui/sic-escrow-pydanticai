@@ -12,6 +12,7 @@ from .toolset import (
     build_sic_toolset,
     check_post_amount,
     env_settings_from_process,
+    mainnet_enabled,
 )
 
 __all__ = [
@@ -26,5 +27,6 @@ __all__ = [
     "build_sic_toolset",
     "check_post_amount",
     "env_settings_from_process",
+    "mainnet_enabled",
 ]
 __version__ = "0.1.0"

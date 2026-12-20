@@ -14,6 +14,7 @@ from sic_escrow_pydanticai import (
     SicSpendLimitError,
     allowed_tools,
     check_post_amount,
+    mainnet_enabled,
 )
 
 ADDR = "0x" + "a" * 40
@@ -93,6 +94,33 @@ def test_mainnet_is_refused_unless_explicitly_enabled() -> None:
     assert "SIC_MAINNET" not in settings.mcp_env()
     mainnet = base_settings(allow_mainnet=True)
     assert mainnet.mcp_env()["SIC_MAINNET"] == "true"
+
+
+@pytest.mark.parametrize(
+    ("env_value", "explicit", "expected"),
+    [
+        (None, None, False),
+        ("false", None, False),
+        ("1", None, False),
+        ("true", None, True),
+        ("TRUE", None, True),
+        (" true ", None, True),
+        ("true", False, False),
+        (None, True, True),
+        ("false", True, True),
+    ],
+)
+def test_sic_mainnet_env_literal_and_explicit_override(
+    monkeypatch: pytest.MonkeyPatch,
+    env_value: str | None,
+    explicit: bool | None,
+    expected: bool,
+) -> None:
+    if env_value is None:
+        monkeypatch.delenv("SIC_MAINNET", raising=False)
+    else:
+        monkeypatch.setenv("SIC_MAINNET", env_value)
+    assert mainnet_enabled(explicit) is expected
 
 
 @pytest.mark.parametrize(
