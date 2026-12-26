@@ -1,0 +1,31 @@
+SIC x PydanticAI Base mainnet round trip
+Chain           8453 (Base mainnet)
+RPC             https://base-rpc.publicnode.com
+Escrow          0x6a156bb17046cb941b79ac7691b242163f98a472
+USDC            0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+Poster          0x160eB82D01495c0E5353d24C83a70B409af60285
+Worker          0x32fd13A34eAE6FD5da8CDA49388AdD84f2791226
+Task            0.05 USDC; fee 0.000250; worker net 0.049750
+
+Balances before (USDC)
+  Poster   3.008500
+  Worker   0.099500
+  Treasury 46.085959
+
+1. Poster quotes and posts the task through PydanticAI + sic-escrow-mcp
+  sic_post_task: tx=0xe671e81e6fa457818088df34905cc541ed0349ba66796477ca0aa4740e732e7a status=-
+  Quote: fee=0.000250 USDC, workerNet=0.049750 USDC
+  Posted taskId=11
+
+2. Worker reads, claims and submits through its own toolset and key
+  sic_claim: tx=0x68059fbc4b1abf962b2082a53858d76fc6fe150e70f9bd49784d5668570392fe status=Assigned
+  sic_submit: tx=0x234d0282206cb8c9c36adf37bdd41dfe4a020ce607751b0f8c19e8125ccf5891 status=Submitted
+
+3. Poster reads the submission and accepts through the poster toolset
+  sic_accept: tx=0x95b8d81eee39db8a87aaea64dbf5ef6bd5d596a3e8fd23881514c8ffc11a01de status=Accepted
+
+4. Final on-chain balances
+  Poster   3.008500 -> 2.958500 (delta -0.050000)
+  Worker   0.099500 -> 0.149250 (delta 0.049750)
+  Treasury 46.085959 -> 46.086209 (delta 0.000250)
+MAINNET ROUNDTRIP PASSED

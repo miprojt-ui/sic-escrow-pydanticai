@@ -146,6 +146,21 @@ It builds a `readonly` / `read-only` toolset with `allow_mainnet=True`, calls on
 
 At the 2026-12-20 check it returned `chainId=8453`, `feeBps=50`, `nextTaskId=10`, `totalEscrowedUsdc=15.000000`, `writesEnabled=false`, and `signer=null`, with all nine on-chain tasks read back (tasks 1–5 and 7–9 `Accepted`; task 6 `Assigned` to another worker for 15 USDC). The live check is evidence of read-only Base compatibility; it did not write, sign, claim, or spend.
 
+## Optional Base mainnet round trip (SIC P1 evidence)
+
+Two small real round trips through the same PydanticAI toolsets and the published `npx -y sic-escrow-mcp`, using two dedicated low-balance Base mainnet wallets (poster and worker). Keys are read from `SIC_POSTER_KEY` and `SIC_WORKER_KEY` in the environment and never printed; output is captured in [`docs/mainnet-roundtrip.txt`](docs/mainnet-roundtrip.txt).
+
+```bash
+SIC_POSTER_KEY=0x... SIC_WORKER_KEY=0x... SIC_WORKER_ADDRESS=0x... \
+  .venv/bin/python examples/mainnet_roundtrip.py
+```
+
+- Task 10 (`0.1 USDC`, accepted): post `0x5183a062a1422d2eb698eb5c1c1d3a05d8ffaadf4503933a45e5f5a7d3fdc828`, claim `0xd4a3f5f7087bb62e58fb12a5e3bc5695d04c00ec5058542dded4e8384bd0a9b7`, submit `0xefbd7d6d5b2696d87c8a25482208cf345809c7ef97a2335ef39bd119f9667921`, accept `0x49c95043a1258574fee3c885f28b0138f63f2039546440f886d8d3402958ed2f`.
+- Task 11 (`0.05 USDC`, accepted; captured run): post `0xe671e81e6fa457818088df34905cc541ed0349ba66796477ca0aa4740e732e7a`, claim `0x68059fbc4b1abf962b2082a53858d76fc6fe150e70f9bd49784d5668570392fe`, submit `0x234d0282206cb8c9c36adf37bdd41dfe4a020ce607751b0f8c19e8125ccf5891`, accept `0x95b8d81eee39db8a87aaea64dbf5ef6bd5d596a3e8fd23881514c8ffc11a01de`. Worker payout swept back to the poster wallet: `0xf9fb3b1e2613e614bb3a31ebd284db97c7f08167d01b90643fdf54b2e8d2d6db`.
+- Result on task 11: poster `3.008500 -> 2.958500` (−0.050000), worker `0.099500 -> 0.149250` (+0.049750), treasury `46.085959 -> 46.086209` (+0.000250), all four write transactions status 1.
+
+Do not reuse these demo keys for meaningful funds; the worker key file stays out of the repository.
+
 ## Tests
 
 ```bash
@@ -177,8 +192,10 @@ scripts/run_demo.sh                    one-command pinned upstream deploy + demo
 tests/test_safety.py                   pure safety and role tests
 tests/test_mcp_guard.py                PydanticAI + fake stdio MCP guard tests
 examples/mainnet_readonly.py           live Base mainnet read-only check (no key)
+examples/mainnet_roundtrip.py          optional mainnet round trip (poster + worker keys from env)
 docs/demo-output.txt                   captured local Anvil settlement run
 docs/mainnet-readonly.txt              captured live Base mainnet read-only output
+docs/mainnet-roundtrip.txt             captured Base mainnet round-trip output (task 11)
 ```
 
 ## Links
